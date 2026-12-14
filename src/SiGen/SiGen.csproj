@@ -32,6 +32,7 @@
 	<PackageReference Include="Microsoft.Extensions.DependencyInjection" />
 	<PackageReference Include="Microsoft.Extensions.Hosting" />
 	<PackageReference Include="netDxf" />
+	<PackageReference Include="SkiaSharp" />
 	<PackageReference Include="Svg.Controls.Skia.Avalonia" />
   </ItemGroup>
 
