@@ -115,6 +115,30 @@ namespace SiGen.ViewModels.Dialogs
             var globalSteps = NormalizeWholeNumber(EqualTemperamentSteps) ?? 12;
             for (int i = 0; i < layoutConfiguration.StringConfigurations.Count; i++)
                 StringCourses.Add(new FretCourseEditModel(i, layoutConfiguration.StringConfigurations[i], Temperament, globalSteps, GlobalIntervals, TemperamentsWithGlobalOption, OpenStringIntervalsDialogAsync));
+            BeginTrackingChanges();
+        }
+
+        private void BeginTrackingChanges()
+        {
+            HasChanges = false;
+            this.PropertyChanged += (s, e) =>
+            {
+                if (e.PropertyName == nameof(NumberOfFrets) ||
+                    e.PropertyName == nameof(Temperament) ||
+                    e.PropertyName == nameof(EqualTemperamentSteps) ||
+                    e.PropertyName == nameof(UseCustomFretIntervals))
+                    HasChanges = true;
+            };
+            foreach (var course in StringCourses)
+                course.PropertyChanged += (s, e) =>
+                {
+                    if (e.PropertyName == nameof(FretCourseEditModel.NumberOfFrets) ||
+                        e.PropertyName == nameof(FretCourseEditModel.StartingFret) ||
+                        e.PropertyName == nameof(FretCourseEditModel.SelectedTemperament) ||
+                        e.PropertyName == nameof(FretCourseEditModel.EqualTemperamentSteps) ||
+                        e.PropertyName == nameof(FretCourseEditModel.Intervals))
+                        HasChanges = true;
+                };
         }
 
         private async System.Threading.Tasks.Task EditGlobalIntervalsAsync()
@@ -127,6 +151,7 @@ namespace SiGen.ViewModels.Dialogs
 
             GlobalIntervals = intervals.Count > 0 ? intervals : null;
             OnPropertyChanged(nameof(GlobalIntervalsSummary));
+            HasChanges = true;
         }
 
         private async System.Threading.Tasks.Task OpenStringIntervalsDialogAsync(FretCourseEditModel course)

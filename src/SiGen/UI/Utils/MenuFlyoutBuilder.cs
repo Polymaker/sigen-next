@@ -19,7 +19,9 @@ public class MenuFlyoutBuilder
             IsHitTestVisible = false,
             FontWeight = FontWeight.Bold,
             Padding = new Thickness(8,2),
-            Classes = { "HideMenuGesture" },
+            Classes = { "HideMenuGesture", "NoSelect" },
+            IsSelected = false,
+            
         });
         return this;
     }
@@ -43,7 +45,7 @@ public class MenuFlyoutBuilder
             IsHitTestVisible = false,
             
             Padding = new Thickness(6,2),
-            Classes = { "HideMenuGesture" },
+            Classes = { "HideMenuGesture", "NoSelect" },
             MaxWidth = 200,
         });
 

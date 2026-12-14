@@ -124,7 +124,7 @@
                                                     <Flyout>
                                                         <StackPanel Orientation="Horizontal">
                                                             <Label Content="{x:Static lang:Resources.Common_Spacing}" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,6,0" />
-                                                            <ctrl:MeasureTextBox Width="90" Value="{Binding CourseSpacing}" />
+                                                            <ctrl:MeasureTextBox Width="90" Value="{Binding CourseSpacing, Mode=TwoWay}" />
                                                         </StackPanel>
                                                     </Flyout>
                                                 </Button.Flyout>
@@ -217,7 +217,7 @@
         </Border>
 
         <WrapPanel Grid.Row="2" HorizontalAlignment="Center"  >
-            <Button Classes="Primary" Content="{x:Static lang:Resources.Common_Save}" Command="{Binding SaveCommand}"
+            <Button Classes.Primary="{Binding HasChanges}" Content="{x:Static lang:Resources.Common_Save}" Command="{Binding SaveCommand}"
                     Margin="3,0" Width="100" HorizontalContentAlignment="Center" />
             <Button Content="{x:Static lang:Resources.Common_Cancel}" Command="{Binding CancelCommand}"
                     Margin="3,0" Width="100" HorizontalContentAlignment="Center" />

@@ -84,7 +84,7 @@ namespace SiGen.ViewModels.Dialogs
         {
             StringCourses.Clear();
             bool anyCourse = layoutConfiguration.StringConfigurations.OfType<StringGroupConfiguration>().Any();
-            
+
             for (int i = 0; i < layoutConfiguration.NumberOfStrings; i++)
             {
                 var stringElem = layoutContext?.Layout?.GetStringElement(i);
@@ -93,6 +93,19 @@ namespace SiGen.ViewModels.Dialogs
 
                 StringCourses.Add(course);
             }
+            BeginTrackingChanges();
+        }
+
+        private void BeginTrackingChanges()
+        {
+            HasChanges = false;
+            foreach (var course in StringCourses)
+                foreach (var str in course.Strings)
+                    str.PropertyChanged += (s, e) =>
+                    {
+                        if (e.PropertyName == nameof(StringTuningModel.Tuning))
+                            HasChanges = true;
+                    };
         }
 
         public async Task EstimateUnitWeights()

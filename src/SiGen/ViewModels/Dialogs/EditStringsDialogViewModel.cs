@@ -14,8 +14,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Runtime.Intrinsics.X86;
-using System.Text;
+
 using System.Threading.Tasks;
 using System.Windows.Input;
 
@@ -131,11 +130,45 @@ namespace SiGen.ViewModels.Dialogs
             }
 
             RecalculateIndices();
+            Dispatcher.UIThread.Post(BeginTrackingChanges, DispatcherPriority.Loaded);
+        }
 
-            //foreach (var stringProp in instrumentLayout.EnumerateStringProperties())
-            //{
-            //    Strings.Add(new StringItemModel(stringProp.Index, trebleIndex--, stringProp.Data));
-            //}
+        private void BeginTrackingChanges()
+        {
+            HasChanges = false;
+            Courses.CollectionChanged += OnCoursesCollectionChanged;
+            foreach (var course in Courses)
+                SubscribeToCourse(course);
+        }
+
+        private void OnCoursesCollectionChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            HasChanges = true;
+        }
+
+        private void SubscribeToCourse(StringCourseEditModel course)
+        {
+            course.PropertyChanged += (s, e) =>
+            {
+                if (e.PropertyName == nameof(StringCourseEditModel.CourseSpacing))
+                    HasChanges = true;
+            };
+            course.Strings.CollectionChanged += (s, e) => HasChanges = true;
+            foreach (var str in course.Strings)
+                SubscribeToString(str);
+        }
+
+        private void SubscribeToString(StringEditModel str)
+        {
+            str.PropertyChanged += (s, e) =>
+            {
+                if (e.PropertyName == nameof(StringEditModel.Gauge) ||
+                    e.PropertyName == nameof(StringEditModel.MaterialType) ||
+                    e.PropertyName == nameof(StringEditModel.UnitWeight) ||
+                    e.PropertyName == nameof(StringEditModel.CoreDiameter) ||
+                    e.PropertyName == nameof(StringEditModel.Modulus))
+                    HasChanges = true;
+            };
         }
 
         private void RecalculateIndices()
@@ -453,7 +486,10 @@ namespace SiGen.ViewModels.Dialogs
             UnitWeight = null;
             Modulus = null;
         }
-
+        partial void OnMaterialTypeChanging(StringMaterialType? oldValue, StringMaterialType? newValue)
+        {
+            
+        }
         partial void OnMaterialTypeChanged(StringMaterialType? value)
         {
             UnitWeight = null;

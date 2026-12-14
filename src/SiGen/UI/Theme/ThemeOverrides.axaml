@@ -9,6 +9,16 @@
 					<Button Content="Test" />
 					<Button Classes="Primary" Content="Test" />
 					<Button Classes="CircleButton" Content="?" />
+					<FlyoutPresenter>
+						<Menu>
+							<MenuItem Header="Child 1" Classes="NoSelect"/>
+						<MenuItem Header="Child 2"/>
+						</Menu>
+					</FlyoutPresenter>
+					<MenuItem Header="Parent" IsSubMenuOpen="True">
+						<MenuItem Header="Child 1"/>
+						<MenuItem Header="Child 2"/>
+					</MenuItem>
 				</StackPanel>
 			</Border>
 		</ThemeVariantScope>
@@ -68,5 +78,9 @@
 
 	<Style Selector="MenuItem.HideMenuGesture /template/ ContentPresenter#PART_HeaderPresenter">
 		<Setter Property="Margin" Value="0,0,-24,0"/>
+	</Style>
+
+	<Style Selector="MenuItem.NoSelect /template/ Border#PART_LayoutRoot">
+		<Setter Property="Background" Value="Transparent"/>
 	</Style>
 </Styles>

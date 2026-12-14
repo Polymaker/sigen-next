@@ -270,7 +270,7 @@
         </Border>
 
         <WrapPanel Grid.Row="2" HorizontalAlignment="Center">
-            <Button Classes="Primary"
+            <Button Classes.Primary="{Binding HasChanges}"
                     Content="{x:Static lang:Resources.Common_Save}"
                     Command="{Binding SaveCommand}"
                     Margin="3,0"

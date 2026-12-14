@@ -25,6 +25,9 @@ namespace SiGen.ViewModels.Dialogs
         [ObservableProperty]
         private bool resizable;
 
+        [ObservableProperty]
+        private bool hasChanges;
+
         public ICommand CancelCommand { get; }
 
         public DialogViewModelBase()

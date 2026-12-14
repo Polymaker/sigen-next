@@ -51,7 +51,8 @@
                             </Button>
                         </StackPanel>-->
 
-                        <HyperlinkButton  Grid.Row="1" Grid.Column="1" NavigateUri="{Binding RepositoryUrl}">
+                        <HyperlinkButton  Grid.Row="1" Grid.Column="1" NavigateUri="{Binding RepositoryUrl}" 
+                                          Margin="-8,0,0,0">
                              <StackPanel Orientation="Horizontal" Spacing="6">
                                     
                                     <TextBlock Text="{Binding RepositoryUrl}" />
